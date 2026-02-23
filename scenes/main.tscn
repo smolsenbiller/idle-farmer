@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://i4dchrckiwu2"]
+
+[ext_resource type="Script" uid="uid://b4aigc38hv6cb" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://2hq4kaueabeb" path="res://assets/background-placeholder.png" id="1_o5qli"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_jyhfs"]
+font_size = 24
+
+[node name="Main" type="Node2D" unique_id=430123178]
+script = ExtResource("1_0wfyh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1478636393]
+offset_right = 640.0
+offset_bottom = 640.0
+texture = ExtResource("1_o5qli")
+
+[node name="Crops" type="Label" parent="." unique_id=1009371195]
+offset_left = 31.0
+offset_top = 32.0
+offset_right = 124.0
+offset_bottom = 66.0
+text = "Crops: 0"
+label_settings = SubResource("LabelSettings_sugp2")
+
+[node name="Money" type="Label" parent="." unique_id=1071770079]
+offset_left = 490.0
+offset_top = 32.0
+offset_right = 609.0
+offset_bottom = 66.0
+text = "Money: $0"
+label_settings = SubResource("LabelSettings_jyhfs")
+
+[node name="Button" type="Button" parent="." unique_id=465950012]
+offset_left = 229.0
+offset_top = 466.0
+offset_right = 435.0
+offset_bottom = 532.0
+text = "Sell Crops"
+
+[node name="Timer" type="Timer" parent="." unique_id=2018021854]
+autostart = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
